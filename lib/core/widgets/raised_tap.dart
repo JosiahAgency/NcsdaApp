@@ -23,6 +23,7 @@ class RaisedTap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final r = resolveRadius(context, decoration, override: radius);
 
     return DecoratedBox(
@@ -33,7 +34,13 @@ class RaisedTap extends StatelessWidget {
           type: MaterialType.transparency,
           child: Ink(
             decoration: decoration.copyWith(boxShadow: const <BoxShadow>[]),
-            child: InkWell(borderRadius: r, onTap: onTap, child: child),
+            child: InkWell(
+              borderRadius: r,
+              splashColor: scheme.onSurface.withValues(alpha: 0.12),
+              highlightColor: scheme.onSurface.withValues(alpha: 0.06),
+              onTap: onTap,
+              child: child,
+            ),
           ),
         ),
       ),

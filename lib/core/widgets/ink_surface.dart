@@ -23,6 +23,7 @@ class InkSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final radius = resolveRadius(context, decoration);
 
     return SizedBox(
@@ -33,10 +34,16 @@ class InkSurface extends StatelessWidget {
           borderRadius: radius,
           child: Material(
             type: MaterialType.transparency,
-            child: Ink(
-              decoration: decoration.copyWith(boxShadow: const <BoxShadow>[]),
-              padding: padding,
-              child: child,
+            child: Theme(
+              data: Theme.of(context).copyWith(
+                splashColor: scheme.onSurface.withValues(alpha: 0.12),
+                highlightColor: scheme.onSurface.withValues(alpha: 0.06),
+              ),
+              child: Ink(
+                decoration: decoration.copyWith(boxShadow: const <BoxShadow>[]),
+                padding: padding,
+                child: child,
+              ),
             ),
           ),
         ),

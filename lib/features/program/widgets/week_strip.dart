@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../core/dates.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/widgets/raised_tap.dart';
 import '../../../core/widgets/text_scale.dart';
@@ -80,8 +80,14 @@ class _DayChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final paper = context.paper;
     final sabbath = day.weekday == DateTime.saturday;
-    final fg = isSelected ? Colors.white : AppColors.ink;
+
+    // Selected chips retain the signature deep navy card; unselected chips adapt
+    final fg = isSelected ? Colors.white : (sabbath ? paper.ink : scheme.onSurface);
+
+    final dotColor = isSelected ? AppColors.gold : scheme.primary.withValues(alpha: 0.75);
 
     return RaisedTap(
       onTap: onTap,
@@ -95,11 +101,11 @@ class _DayChip extends StatelessWidget {
                 colors: [Color(0xFF1B3F7A), AppColors.navy],
               )
             : null,
-        color: isSelected ? null : (sabbath ? AppPaper.sheet : Colors.white),
+        color: isSelected ? null : (sabbath ? paper.sheet : scheme.surface),
         border: isToday
             ? Border.all(color: AppColors.gold, width: 2.2)
-            : (isSelected ? null : Border.all(color: sabbath ? AppPaper.edge : AppColors.line)),
-        boxShadow: depth(isSelected ? 2 : 1),
+            : (isSelected ? null : Border.all(color: sabbath ? paper.edge : scheme.outline)),
+        boxShadow: paper.depth(isSelected ? 2 : 1),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -129,10 +135,7 @@ class _DayChip extends StatelessWidget {
                       width: 6,
                       height: 6,
                       margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isSelected ? AppColors.gold : AppColors.navy.withValues(alpha: 0.7),
-                      ),
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: dotColor),
                     ),
                 ],
               ),

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/format.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/soft_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../give_view_model.dart';
@@ -18,7 +17,9 @@ class DetailsStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final channel = state.channel!;
     final phoneError = state.phone.length >= 10 && state.normalizedPhone == null
@@ -46,13 +47,13 @@ class DetailsStep extends StatelessWidget {
                             '${channel.name} · ${t.givePaybillValue(channel.number)}',
                             style: tt.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.ink.withValues(alpha: 0.65),
+                              color: scheme.onSurface.withValues(alpha: 0.65),
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const Divider(height: 24, color: AppColors.line),
+                    Divider(height: 24, color: scheme.outline),
                     for (final l in state.lines)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),

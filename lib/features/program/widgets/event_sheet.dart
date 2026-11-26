@@ -1,18 +1,19 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
-import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../program_provider.dart';
 
 Future<void> showEventSheet(BuildContext context, ProgramEvent event) {
+  final paper = context.paper;
+
   return showModalBottomSheet<void>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
-    backgroundColor: AppPaper.sheet,
+    backgroundColor: paper.sheet,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
@@ -28,7 +29,10 @@ class _EventSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
     final locale = Localizations.localeOf(context).toString();
     final hm = DateFormat.Hm(locale);
 
@@ -37,9 +41,11 @@ class _EventSheet extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 24, color: AppColors.navy),
+          Icon(icon, size: 24, color: scheme.primary),
           const SizedBox(width: 14),
-          Expanded(child: Text(text, style: tt.bodyLarge)),
+          Expanded(
+            child: Text(text, style: tt.bodyLarge?.copyWith(color: paper.ink)),
+          ),
         ],
       ),
     );
@@ -53,30 +59,27 @@ class _EventSheet extends StatelessWidget {
             child: Container(
               width: 44,
               height: 5,
-              decoration: BoxDecoration(
-                color: AppPaper.edge,
-                borderRadius: BorderRadius.circular(3),
-              ),
+              decoration: BoxDecoration(color: paper.edge, borderRadius: BorderRadius.circular(3)),
             ),
           ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              color: AppColors.mist.withValues(alpha: 0.6),
+              color: scheme.secondaryContainer.withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
               event.ministry,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: scheme.onSecondaryContainer,
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Text(event.title, style: heading(28, color: AppPaper.ink, height: 1.15)),
+          Text(event.title, style: heading(28, color: paper.ink, height: 1.15)),
           const SizedBox(height: 20),
           row(
             Icons.calendar_today_outlined,
@@ -86,7 +89,7 @@ class _EventSheet extends StatelessWidget {
           row(Icons.place_outlined, event.place),
           if (event.description != null) ...[
             const SizedBox(height: 4),
-            Text(event.description!, style: tt.bodyLarge),
+            Text(event.description!, style: tt.bodyLarge?.copyWith(color: paper.ink)),
           ],
           const SizedBox(height: 24),
           FilledButton(onPressed: () => Navigator.pop(context), child: Text(t.done)),

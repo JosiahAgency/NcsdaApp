@@ -34,6 +34,7 @@ class _WeekAgendaState extends State<WeekAgenda> {
     final s = widget.state;
     final o = old.state;
     if (!isSameDay(startOfWeek(s.focused), startOfWeek(o.focused))) {
+      _keys.clear();
       if (_scroll.hasClients) _scroll.jumpTo(0);
     } else if (!isSameDay(s.selected, o.selected)) {
       final ctx = _keys[dateOnly(s.selected)]?.currentContext;
@@ -56,7 +57,9 @@ class _WeekAgendaState extends State<WeekAgenda> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
     final s = widget.state;
     final groups = s.weekGroups;
 
@@ -79,7 +82,11 @@ class _WeekAgendaState extends State<WeekAgenda> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 40),
               child: Center(
-                child: Text(t.progNothingWeek, style: tt.bodyLarge, textAlign: TextAlign.center),
+                child: Text(
+                  t.progNothingWeek,
+                  style: tt.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+                  textAlign: TextAlign.center,
+                ),
               ),
             )
           else

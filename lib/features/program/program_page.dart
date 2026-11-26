@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/typography.dart';
 import '../../core/widgets/text_scale.dart';
 import '../../l10n/app_localizations.dart';
@@ -21,6 +20,7 @@ class ProgramPage extends ConsumerWidget {
     final s = ref.watch(programViewModelProvider);
     final vm = ref.read(programViewModelProvider.notifier);
     final t = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
     final locale = Localizations.localeOf(context).toString();
 
     final label = s.view == ProgramView.week
@@ -62,7 +62,7 @@ class ProgramPage extends ConsumerWidget {
                   child: Text(
                     label,
                     textAlign: TextAlign.center,
-                    style: heading(21, color: AppColors.ink, height: 1.2),
+                    style: heading(21, color: scheme.onSurface, height: 1.2),
                   ),
                 ),
                 IconButton(

@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../core/dates.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/widgets/ink_surface.dart';
 import '../../../core/widgets/raised_tap.dart';
@@ -30,6 +30,10 @@ class MonthGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme
+        .of(context)
+        .colorScheme;
+    final paper = context.paper;
     final weekday = DateFormat.E(Localizations.localeOf(context).toString());
     final headerDays = weekDaysOf(weeks.first.firstWhere((d) => d != null)!);
 
@@ -38,9 +42,10 @@ class MonthGrid extends StatelessWidget {
       child: InkSurface(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: scheme.surface,
           borderRadius: BorderRadius.circular(22),
-          boxShadow: depth(1),
+          border: Border.all(color: scheme.outline),
+          boxShadow: paper.depth(1),
         ),
         child: Column(
           children: [
@@ -58,8 +63,8 @@ class MonthGrid extends StatelessWidget {
                               ? FontWeight.w800
                               : FontWeight.w600,
                           color: d.weekday == DateTime.saturday
-                              ? AppColors.navy
-                              : AppColors.ink.withValues(alpha: 0.6),
+                              ? scheme.primary
+                              : scheme.onSurface.withValues(alpha: 0.6),
                         ),
                       ),
                     ),
@@ -77,12 +82,12 @@ class MonthGrid extends StatelessWidget {
                         child: day == null
                             ? const SizedBox(height: 54)
                             : _Cell(
-                                day: day,
-                                isSelected: isSameDay(day, selected),
-                                isToday: isSameDay(day, today),
-                                count: countOn(day),
-                                onTap: () => onTap(day),
-                              ),
+                          day: day,
+                          isSelected: isSameDay(day, selected),
+                          isToday: isSameDay(day, today),
+                          count: countOn(day),
+                          onTap: () => onTap(day),
+                        ),
                       ),
                     ),
                 ],
@@ -111,7 +116,19 @@ class _Cell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme
+        .of(context)
+        .colorScheme;
+    final paper = context.paper;
     final sabbath = day.weekday == DateTime.saturday;
+
+    final dayNumberColor = isSelected
+        ? Colors.white
+        : (sabbath ? paper.ink : scheme.onSurface);
+
+    final dotColor = isSelected
+        ? AppColors.gold
+        : scheme.primary.withValues(alpha: 0.75);
 
     return RaisedTap(
       onTap: onTap,
@@ -120,9 +137,9 @@ class _Cell extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         color: isSelected
             ? AppColors.navy
-            : (sabbath ? AppColors.gold.withValues(alpha: 0.18) : Colors.transparent),
+            : (sabbath ? AppColors.gold.withValues(alpha: 0.16) : Colors.transparent),
         border: isToday ? Border.all(color: AppColors.gold, width: 2.2) : null,
-        boxShadow: isSelected ? depth(1) : null,
+        boxShadow: isSelected ? paper.depth(1) : null,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 54),
@@ -135,7 +152,7 @@ class _Cell extends StatelessWidget {
                 style: heading(
                   17,
                   weight: FontWeight.w600,
-                  color: isSelected ? Colors.white : AppColors.ink,
+                  color: dayNumberColor,
                 ),
               ),
               const SizedBox(height: 4),
@@ -151,9 +168,7 @@ class _Cell extends StatelessWidget {
                         margin: const EdgeInsets.symmetric(horizontal: 1),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isSelected
-                              ? AppColors.gold
-                              : AppColors.navy.withValues(alpha: 0.7),
+                          color: dotColor
                         ),
                       ),
                   ],

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/typography.dart';
 import '../../l10n/app_localizations.dart';
 import '../program/widgets/event_sheet.dart';
@@ -17,6 +16,7 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
     final state = ref.watch(homeViewModelProvider);
     final tabs = ref.read(tabIndexProvider.notifier);
 
@@ -29,12 +29,14 @@ class HomePage extends ConsumerWidget {
               Image.asset(
                 'assets/images/round/adventist-symbol-circle--black.png',
                 height: 40,
+                color: scheme.onSurface,
+                colorBlendMode: BlendMode.srcIn,
                 errorBuilder: (_, __, ___) =>
-                    const Icon(Icons.church_outlined, size: 40, color: AppColors.navy),
+                    Icon(Icons.church_outlined, size: 40, color: scheme.primary),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(t.appName, style: heading(22, color: AppColors.ink)),
+                child: Text(t.appName, style: heading(22, color: scheme.onSurface)),
               ),
             ],
           ),

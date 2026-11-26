@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../give_view_model.dart';
 
@@ -12,7 +11,11 @@ class DoneStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final successColor = isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
+
     // Scrolls, so it never overflows with a large phone font size.
     return Center(
       child: SingleChildScrollView(
@@ -20,7 +23,7 @@ class DoneStep extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.check_circle, color: AppColors.success, size: 96),
+            Icon(Icons.check_circle, color: successColor, size: 96),
             const SizedBox(height: 24),
             Text(t.thankYou, style: tt.headlineMedium, textAlign: TextAlign.center),
             const SizedBox(height: 12),

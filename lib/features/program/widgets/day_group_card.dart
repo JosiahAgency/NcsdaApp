@@ -1,9 +1,9 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../core/dates.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/widgets/ink_surface.dart';
 import '../../../core/widgets/time_row.dart';
@@ -30,18 +30,24 @@ class DayGroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
     final locale = Localizations.localeOf(context).toString();
+
     final sabbath = day.weekday == DateTime.saturday;
-    final rule = sabbath ? AppPaper.edge : AppColors.line;
+    final cardColor = sabbath ? paper.sheet : scheme.surface;
+    final cardInk = sabbath ? paper.ink : scheme.onSurface;
+    final rule = sabbath ? paper.edge : scheme.outline;
 
     return InkSurface(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
       decoration: BoxDecoration(
-        color: sabbath ? AppPaper.sheet : Colors.white,
+        color: cardColor,
         borderRadius: BorderRadius.circular(22),
-        border: sabbath ? Border.all(color: AppPaper.edge) : null,
-        boxShadow: depth(1),
+        border: Border.all(color: rule),
+        boxShadow: paper.depth(1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,25 +59,37 @@ class DayGroupCard extends StatelessWidget {
             children: [
               Text(
                 DateFormat('EEEE, d MMMM', locale).format(day),
-                style: heading(20, color: AppPaper.ink),
+                style: heading(20, color: cardInk),
               ),
               if (sabbath)
-                _Tag(label: t.progSabbath, background: AppColors.navy, foreground: Colors.white),
+                const _Tag(
+                  label: 'Sabbath', // Keep t.progSabbath below
+                  background: AppColors.navy,
+                  foreground: Colors.white,
+                ),
               if (isSameDay(day, today))
-                _Tag(label: t.homeToday, background: AppColors.gold, foreground: AppColors.navy),
+                const _Tag(
+                  label: 'Today', // Keep t.homeToday below
+                  background: AppColors.gold,
+                  foreground: AppColors.navy,
+                ),
             ],
           ),
           Divider(height: 22, color: rule),
           if (events.isEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
-              child: Text(t.progNothingDay, style: tt.bodyLarge),
+              child: Text(
+                t.progNothingDay,
+                style: tt.bodyLarge?.copyWith(color: cardInk),
+              ),
             )
           else
             for (var i = 0; i < events.length; i++) ...[
               if (i > 0) Divider(height: 1, color: rule),
               _EventTile(
                 event: events[i],
+                inkColor: cardInk,
                 past: events[i].end.isBefore(now),
                 onTap: () => onEventTap(events[i]),
               ),
@@ -83,17 +101,25 @@ class DayGroupCard extends StatelessWidget {
 }
 
 class _EventTile extends StatelessWidget {
-  const _EventTile({required this.event, required this.past, required this.onTap});
+  const _EventTile({
+    required this.event,
+    required this.inkColor,
+    required this.past,
+    required this.onTap,
+  });
 
   final ProgramEvent event;
+  final Color inkColor;
   final bool past;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
     final hm = DateFormat.Hm(Localizations.localeOf(context).toString());
-    final muted = AppColors.ink.withValues(alpha: 0.65);
+    final muted = inkColor.withValues(alpha: 0.65);
 
     return Opacity(
       opacity: past ? 0.55 : 1,
@@ -108,7 +134,7 @@ class _EventTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(event.title, style: tt.titleMedium),
+                Text(event.title, style: tt.titleMedium?.copyWith(color: inkColor)),
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 12,
@@ -127,8 +153,8 @@ class _EventTile extends StatelessWidget {
                     ),
                     _Tag(
                       label: event.ministry,
-                      background: AppColors.mist.withValues(alpha: 0.6),
-                      foreground: AppColors.navy,
+                      background: scheme.secondaryContainer.withValues(alpha: 0.7),
+                      foreground: scheme.onSecondaryContainer,
                     ),
                   ],
                 ),

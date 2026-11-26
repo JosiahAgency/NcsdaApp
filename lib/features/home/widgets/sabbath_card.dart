@@ -1,8 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/widgets/text_scale.dart';
 import '../../../l10n/app_localizations.dart';
@@ -25,6 +25,10 @@ class SabbathCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
     final locale = Localizations.localeOf(context).toString();
     final dateFmt = DateFormat('EEEE, d MMMM', locale);
 
@@ -41,17 +45,28 @@ class SabbathCard extends StatelessWidget {
     final beginsDay = DateFormat.EEEE(locale).format(state.nextSabbathBegins);
     final beginsTime = DateFormat.Hm(locale).format(state.nextSabbathBegins);
 
+    final cardGradient = isDark
+        ? const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF122B56), Color(0xFF0A1E40)],
+          )
+        : const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF15356B), AppColors.navy],
+          );
+
     return DecoratedBox(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(26), boxShadow: depth(3)),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(26), boxShadow: paper.depth(3)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(26),
         child: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF15356B), AppColors.navy],
-            ),
+          decoration: BoxDecoration(
+            gradient: cardGradient,
+            border: isDark
+                ? Border.all(color: scheme.outline.withValues(alpha: 0.8), width: 1.5)
+                : null,
           ),
           child: IntrinsicHeight(
             child: Row(

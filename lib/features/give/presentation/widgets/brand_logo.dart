@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/theme/surfaces.dart';
 import '../../domain/give_models.dart';
 
 /// Where each official logo file goes. Drop the files into assets/images/brands/
@@ -23,6 +22,9 @@ class BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final paper = context.paper;
+
     final fallback = switch (method) {
       GiveMethod.mpesa => Icons.smartphone,
       GiveMethod.airtel => Icons.sim_card,
@@ -36,14 +38,14 @@ class BrandLogo extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(size * 0.25),
-        border: Border.all(color: AppColors.line),
-        boxShadow: depth(1),
+        border: Border.all(color: scheme.outline),
+        boxShadow: paper.depth(1),
       ),
       child: Image.asset(
         kBrandLogoAssets[method]!,
         fit: BoxFit.contain,
         excludeFromSemantics: true, // the name is already written next to it
-        errorBuilder: (_, __, ___) => Icon(fallback, size: size * 0.5, color: AppColors.navy),
+        errorBuilder: (_, __, ___) => Icon(fallback, size: size * 0.5, color: scheme.primary),
       ),
     );
   }

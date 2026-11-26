@@ -1,9 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../../core/format.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/theme/surfaces.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/text_scale.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -29,7 +28,10 @@ class GiveHeader extends StatelessWidget {
           label: Text(t.back),
         ),
         const SizedBox(height: 4),
-        Text(title, style: Theme.of(context).textTheme.headlineMedium),
+        Text(title, style: Theme
+            .of(context)
+            .textTheme
+            .headlineMedium),
       ],
     );
   }
@@ -45,12 +47,15 @@ class GiveBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
+
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: AppColors.line)),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outline)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -97,15 +102,31 @@ class CopyButton extends StatelessWidget {
 /// A small label over a big value, with an optional Copy button.
 /// The value shrinks to fit rather than overflowing (long account numbers).
 class DetailRow extends StatelessWidget {
-  const DetailRow({super.key, required this.label, required this.value, this.copyValue});
+  const DetailRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.copyValue,
+    this.labelColor,
+    this.valueColor,
+  });
 
   final String label;
   final String value;
   final String? copyValue;
+  final Color? labelColor;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
+
+    final resolvedLabelColor =
+        labelColor ?? scheme.onSurface.withValues(alpha: 0.65);
+    final resolvedValueColor = valueColor ?? scheme.onSurface;
+
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -113,14 +134,14 @@ class DetailRow extends StatelessWidget {
           label,
           style: tt.bodyMedium?.copyWith(
             fontWeight: FontWeight.w600,
-            color: AppColors.ink.withValues(alpha: 0.65),
+            color: resolvedLabelColor,
           ),
         ),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(value, style: heading(22, color: AppPaper.ink)),
+          child: Text(value, style: heading(22, color: resolvedValueColor)),
         ),
       ],
     );
@@ -132,18 +153,18 @@ class DetailRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: isLargeText(context)
           ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                text,
-                CopyButton(value: copyValue!),
-              ],
-            )
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          text,
+          CopyButton(value: copyValue!),
+        ],
+      )
           : Row(
-              children: [
-                Expanded(child: text),
-                CopyButton(value: copyValue!),
-              ],
-            ),
+        children: [
+          Expanded(child: text),
+          CopyButton(value: copyValue!),
+        ],
+      ),
     );
   }
 }
@@ -157,14 +178,16 @@ class ChannelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final paper = context.paper;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 10, 10, 10),
       decoration: BoxDecoration(
-        color: AppPaper.sheet,
+        color: paper.sheet,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppPaper.edge),
-        boxShadow: depth(1),
+        border: Border.all(color: paper.edge),
+        boxShadow: paper.depth(1),
       ),
       child: Row(
         children: [
@@ -175,6 +198,8 @@ class ChannelCard extends StatelessWidget {
               label: t.givePaybill,
               value: channel.number,
               copyValue: channel.number,
+              labelColor: paper.ink.withValues(alpha: 0.7),
+              valueColor: paper.ink,
             ),
           ),
         ],
@@ -192,15 +217,23 @@ class AccountTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final scheme = Theme
+        .of(context)
+        .colorScheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.mist.withValues(alpha: 0.6),
+        color: scheme.secondaryContainer.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
         t.giveAccountLabel(account),
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.navy),
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          color: scheme.onSecondaryContainer,
+        ),
       ),
     );
   }

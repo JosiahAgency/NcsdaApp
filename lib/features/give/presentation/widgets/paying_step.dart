@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/format.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/soft_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/give_models.dart';
@@ -19,7 +18,9 @@ class PayingStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final failed = state.lastOutcome != null;
 
@@ -74,7 +75,7 @@ class PayingStep extends StatelessWidget {
         ),
         if (failed) ...[
           const SizedBox(height: 20),
-          Text(t.payFailed, style: tt.titleMedium?.copyWith(color: AppColors.danger)),
+          Text(t.payFailed, style: tt.titleMedium?.copyWith(color: scheme.error)),
           const SizedBox(height: 12),
           FilledButton(onPressed: vm.retry, child: Text(t.tryAgain)),
           const SizedBox(height: 8),
@@ -91,15 +92,22 @@ class _StatusIcon extends StatelessWidget {
   final LineStatus status;
 
   @override
-  Widget build(BuildContext context) => switch (status) {
-    LineStatus.paid => const Icon(Icons.check_circle, color: AppColors.success, size: 28),
-    LineStatus.failed => const Icon(Icons.error, color: AppColors.danger, size: 28),
-    LineStatus.skipped => const Icon(Icons.remove_circle_outline, size: 28),
-    LineStatus.prompting => const SizedBox(
-      width: 24,
-      height: 24,
-      child: CircularProgressIndicator(strokeWidth: 3),
-    ),
-    LineStatus.waiting => const Icon(Icons.schedule, size: 28),
-  };
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final successColor = isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
+
+    return switch (status) {
+      LineStatus.paid => Icon(Icons.check_circle, color: successColor, size: 28),
+      LineStatus.failed => Icon(Icons.error, color: scheme.error, size: 28),
+      LineStatus.skipped => const Icon(Icons.remove_circle_outline, size: 28),
+      LineStatus.prompting => const SizedBox(
+        width: 24,
+        height: 24,
+        child: CircularProgressIndicator(strokeWidth: 3),
+      ),
+      LineStatus.waiting => const Icon(Icons.schedule, size: 28),
+    };
+  }
 }

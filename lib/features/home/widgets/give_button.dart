@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/surfaces.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/widgets/raised_tap.dart';
 
@@ -15,20 +15,36 @@ class GiveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final tt = theme.textTheme;
+    final paper = context.paper;
+
+    final goldGradient = isDark
+        ? const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFD9BC7C), Color(0xFFC2A25E), Color(0xFF9F7F3E)],
+    )
+        : const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFE9D3A0), AppColors.gold, Color(0xFFC6A45E)],
+    );
 
     return RaisedTap(
       onTap: onTap,
       radius: 24,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFE9D3A0), AppColors.gold, Color(0xFFC6A45E)],
+        gradient: goldGradient,
+        border: Border.all(
+          color: isDark
+              ? theme.colorScheme.outline.withValues(alpha: 0.7)
+              : Colors.white.withValues(alpha: 0.5),
+          width: 1.2,
         ),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 1.2),
-        boxShadow: depth(2, tint: const Color(0xFF7A5A1C)),
+        boxShadow: paper.depth(2),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -40,7 +56,7 @@ class GiveButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.navy,
                 shape: BoxShape.circle,
-                boxShadow: depth(1),
+                boxShadow: paper.depth(1),
               ),
               child: const Icon(Icons.volunteer_activism, color: AppColors.gold, size: 28),
             ),
@@ -53,7 +69,7 @@ class GiveButton extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: tt.bodyMedium?.copyWith(color: AppColors.navy.withValues(alpha: 0.8)),
+                    style: tt.bodyMedium?.copyWith(color: AppColors.navy.withValues(alpha: 0.82)),
                   ),
                 ],
               ),

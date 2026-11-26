@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/theme/surfaces.dart';
 import '../../../../core/widgets/raised_tap.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/give_models.dart';
@@ -47,7 +46,10 @@ class _MethodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
     final channel = kGivingChannels[method]!;
 
     final detail = method == GiveMethod.bank
@@ -60,10 +62,10 @@ class _MethodCard extends StatelessWidget {
     return RaisedTap(
       onTap: () => vm.chooseMethod(method),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: scheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
-        boxShadow: depth(1),
+        border: Border.all(color: scheme.outline),
+        boxShadow: paper.depth(1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -82,22 +84,22 @@ class _MethodCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                     decoration: BoxDecoration(
-                      color: AppColors.mist.withValues(alpha: 0.6),
+                      color: scheme.secondaryContainer.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       tag,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.navy,
+                        color: scheme.onSecondaryContainer,
                       ),
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, size: 30, color: AppColors.navy),
+            Icon(Icons.chevron_right_rounded, size: 30, color: scheme.primary),
           ],
         ),
       ),
@@ -112,19 +114,28 @@ class _ReceiptNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppPaper.sheet,
+        color: paper.sheet,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppPaper.edge),
+        border: Border.all(color: paper.edge),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.info_outline_rounded, color: AppColors.navy),
+          Icon(Icons.info_outline_rounded, color: scheme.primary),
           const SizedBox(width: 12),
-          Expanded(child: Text(t.giveReceiptNote, style: Theme.of(context).textTheme.bodyMedium)),
+          Expanded(
+            child: Text(
+              t.giveReceiptNote,
+              style: theme.textTheme.bodyMedium?.copyWith(color: paper.ink),
+            ),
+          ),
         ],
       ),
     );

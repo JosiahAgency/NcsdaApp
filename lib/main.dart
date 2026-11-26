@@ -1,9 +1,10 @@
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;
+import 'package:ncsda_app/core/theme/app_state.dart';
+import 'package:ncsda_app/core/theme/app_theme.dart';
 
 import 'core/app_state.dart';
-import 'core/theme/app_theme.dart';
 import 'features/give/presentation/give_page.dart';
 import 'features/home/home_page.dart';
 import 'features/more/more_page.dart';
@@ -20,7 +21,9 @@ class App extends ConsumerWidget {
     return MaterialApp(
       title: 'Nairobi Central',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],

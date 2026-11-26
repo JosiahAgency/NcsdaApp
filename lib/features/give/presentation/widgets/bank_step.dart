@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/core/theme/app_paper.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/theme/surfaces.dart';
 import '../../../../core/widgets/raised_tap.dart';
 import '../../../../core/widgets/soft_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -22,7 +21,9 @@ class BankStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final tt = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final tt = theme.textTheme;
+    final scheme = theme.colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final channel = kGivingChannels[GiveMethod.bank]!;
     final reason = state.bankReason;
@@ -51,7 +52,7 @@ class BankStep extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Divider(height: 1, color: AppColors.line),
+                    Divider(height: 1, color: scheme.outline),
                     DetailRow(
                       label: t.giveBankAccount,
                       value: channel.number,
@@ -100,27 +101,38 @@ class _ReasonTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final paper = context.paper;
+
+    final tileFill = selected ? scheme.secondaryContainer.withValues(alpha: 0.7) : scheme.surface;
+    final borderColor = selected ? scheme.primary : scheme.outline;
+    final iconColor = selected ? scheme.primary : scheme.onSurface.withValues(alpha: 0.65);
+    final textColor = selected ? scheme.onSecondaryContainer : scheme.onSurface;
+
     return RaisedTap(
       onTap: onTap,
       decoration: BoxDecoration(
-        color: selected ? AppColors.mist.withValues(alpha: 0.7) : Colors.white,
+        color: tileFill,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: selected ? AppColors.navy : AppColors.line,
-          width: selected ? 2 : 1,
-        ),
-        boxShadow: depth(1),
+        border: Border.all(color: borderColor, width: selected ? 2 : 1),
+        boxShadow: paper.depth(1),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: AppColors.navy,
-            ),
+            Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off, color: iconColor),
             const SizedBox(width: 12),
-            Expanded(child: Text(name, style: Theme.of(context).textTheme.titleMedium)),
+            Expanded(
+              child: Text(
+                name,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: textColor,
+                  fontWeight: selected ? FontWeight.w700 : null,
+                ),
+              ),
+            ),
           ],
         ),
       ),
