@@ -6,6 +6,7 @@ import '../../../../core/widgets/raised_tap.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/give_models.dart';
 import '../give_view_model.dart';
+import 'brand_logo.dart';
 
 /// Step 1: how would you like to give? Three big cards, each showing where
 /// the money goes.
@@ -49,11 +50,6 @@ class _MethodCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final channel = kGivingChannels[method]!;
 
-    final (brand, icon) = switch (method) {
-      GiveMethod.mpesa => (const Color(0xFF43B02A), Icons.smartphone),
-      GiveMethod.airtel => (const Color(0xFFE40000), Icons.sim_card),
-      GiveMethod.bank => (const Color(0xFF0033A0), Icons.account_balance),
-    };
     final detail = method == GiveMethod.bank
         ? t.giveAccountValue(channel.number)
         : t.givePaybillValue(channel.number);
@@ -73,12 +69,7 @@ class _MethodCard extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         child: Row(
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(color: brand, borderRadius: BorderRadius.circular(16)),
-              child: Icon(icon, color: Colors.white, size: 30),
-            ),
+            BrandLogo(method: method, size: 64),
             const SizedBox(width: 16),
             Expanded(
               child: Column(

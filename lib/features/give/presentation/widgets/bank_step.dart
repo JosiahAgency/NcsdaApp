@@ -7,6 +7,7 @@ import '../../../../core/widgets/soft_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/give_models.dart';
 import '../give_view_model.dart';
+import 'brand_logo.dart';
 import 'give_common.dart';
 
 /// Bank giving: account details only, nothing is paid inside the app.
@@ -38,7 +39,18 @@ class BankStep extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 8, 10, 8),
                 child: Column(
                   children: [
-                    DetailRow(label: t.giveBankName, value: channel.bankName ?? channel.name),
+                    Row(
+                      children: [
+                        const BrandLogo(method: GiveMethod.bank, size: 48),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: DetailRow(
+                            label: t.giveBankName,
+                            value: channel.bankName ?? channel.name,
+                          ),
+                        ),
+                      ],
+                    ),
                     const Divider(height: 1, color: AppColors.line),
                     DetailRow(
                       label: t.giveBankAccount,

@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/soft_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../give_view_model.dart';
+import 'brand_logo.dart';
 import 'give_common.dart';
 
 /// Step 3 (M-Pesa / Airtel): check what is going where, add the phone number, pay.
@@ -36,12 +37,20 @@ class DetailsStep extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${channel.name} · ${t.givePaybillValue(channel.number)}',
-                      style: tt.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.ink.withValues(alpha: 0.65),
-                      ),
+                    Row(
+                      children: [
+                        BrandLogo(method: channel.method, size: 44),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${channel.name} · ${t.givePaybillValue(channel.number)}',
+                            style: tt.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink.withValues(alpha: 0.65),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const Divider(height: 24, color: AppColors.line),
                     for (final l in state.lines)

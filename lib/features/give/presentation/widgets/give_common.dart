@@ -8,6 +8,7 @@ import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/text_scale.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/give_models.dart';
+import 'brand_logo.dart';
 
 /// Back link + page title shared by the steps after the first.
 class GiveHeader extends StatelessWidget {
@@ -165,7 +166,19 @@ class ChannelCard extends StatelessWidget {
         border: Border.all(color: AppPaper.edge),
         boxShadow: depth(1),
       ),
-      child: DetailRow(label: t.givePaybill, value: channel.number, copyValue: channel.number),
+      child: Row(
+        children: [
+          BrandLogo(method: channel.method, size: 48),
+          const SizedBox(width: 14),
+          Expanded(
+            child: DetailRow(
+              label: t.givePaybill,
+              value: channel.number,
+              copyValue: channel.number,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

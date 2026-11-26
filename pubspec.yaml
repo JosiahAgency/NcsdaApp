@@ -22,12 +22,19 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true
   generate: true
   assets:
     - assets/images/round/
+    - assets/images/brands/
+    - assets/images/logo/light/
+    - assets/images/logo/ming/
+    - assets/images/logo/navy/
+    - assets/images/logo/night/
 
   fonts:
     - family: Nunito
@@ -41,3 +48,21 @@ flutter:
           weight: 700
         - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo/navy/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0E2A57"
+  adaptive_icon_monochrome: "assets/images/logo/navy/icon_foreground.png"
+  adaptive_icon_foreground: "assets/images/logo/navy/icon_foreground.png"
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#0E2A57"
+  image: assets/images/logo/navy/splash.png
+  android_12:
+    color: "#0E2A57"
+    image: assets/images/logo/navy/splash_android12.png
+    icon_background_color: "#0E2A57"

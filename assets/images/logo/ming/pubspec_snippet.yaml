@@ -1,0 +1,18 @@
+# White symbol on official Ming  (copy the four PNGs from this folder into assets/icon/)
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#007F98"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_foreground.png"
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#007F98"
+  image: assets/icon/splash.png
+  android_12:
+    color: "#007F98"
+    image: assets/icon/splash_android12.png
+    icon_background_color: "#007F98"
