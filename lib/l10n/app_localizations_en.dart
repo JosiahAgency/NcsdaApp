@@ -239,4 +239,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get giveCopied => 'Copied';
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get homeGreetingSabbath => 'Happy Sabbath';
+
+  @override
+  String get homeLogoLabel => 'About this app';
+
+  @override
+  String get aboutChurchName => 'Nairobi Central SDA Church';
+
+  @override
+  String get aboutBlurb =>
+      'Your companion for giving and church communication.';
+
+  @override
+  String get homeTabQuarter => 'Quarter';
+
+  @override
+  String get homeTabMonth => 'Month';
+
+  @override
+  String get homeTabSabbath => 'Sabbath';
+
+  @override
+  String homeQuarterOf(String number, String year) {
+    return 'Quarter $number, $year';
+  }
+
+  @override
+  String homeEyebrowQuarter(String number, String year) {
+    return 'Quarter $number, $year';
+  }
+
+  @override
+  String homeEyebrowMonth(String month) {
+    return '$month';
+  }
+
+  @override
+  String get homeFactWeek => 'Week';
+
+  @override
+  String homeWeekOf(String current, String total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get homeFactEnds => 'Ends';
+
+  @override
+  String get homeFactSabbaths => 'Sabbaths';
+
+  @override
+  String get homeFactDaysLeft => 'Days left';
+
+  @override
+  String get homeFactProgramme => 'Programme';
+
+  @override
+  String get homeOutNow => 'Out now';
+
+  @override
+  String get homeOutOnWednesday => 'Out Wednesday';
 }

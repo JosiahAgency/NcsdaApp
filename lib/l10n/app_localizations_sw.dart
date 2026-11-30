@@ -239,4 +239,76 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get giveCopied => 'Imenakiliwa';
+
+  @override
+  String get homeGreetingMorning => 'Habari za asubuhi';
+
+  @override
+  String get homeGreetingAfternoon => 'Habari za mchana';
+
+  @override
+  String get homeGreetingEvening => 'Habari za jioni';
+
+  @override
+  String get homeGreetingSabbath => 'Sabato njema';
+
+  @override
+  String get homeLogoLabel => 'Kuhusu programu hii';
+
+  @override
+  String get aboutChurchName =>
+      'Kanisa la Waadventista Wasabato la Nairobi Central';
+
+  @override
+  String get aboutBlurb => 'Msaidizi wako wa utoaji na mawasiliano ya kanisa.';
+
+  @override
+  String get homeTabQuarter => 'Robo';
+
+  @override
+  String get homeTabMonth => 'Mwezi';
+
+  @override
+  String get homeTabSabbath => 'Sabato';
+
+  @override
+  String homeQuarterOf(String number, String year) {
+    return 'Robo $number, $year';
+  }
+
+  @override
+  String homeEyebrowQuarter(String number, String year) {
+    return 'Robo ya $number, $year';
+  }
+
+  @override
+  String homeEyebrowMonth(String month) {
+    return '$month';
+  }
+
+  @override
+  String get homeFactWeek => 'Wiki';
+
+  @override
+  String homeWeekOf(String current, String total) {
+    return '$current kati ya $total';
+  }
+
+  @override
+  String get homeFactEnds => 'Inaisha';
+
+  @override
+  String get homeFactSabbaths => 'Sabato';
+
+  @override
+  String get homeFactDaysLeft => 'Siku zilizobaki';
+
+  @override
+  String get homeFactProgramme => 'Ratiba';
+
+  @override
+  String get homeOutNow => 'Imetoka sasa';
+
+  @override
+  String get homeOutOnWednesday => 'Itatoka Jumatano';
 }

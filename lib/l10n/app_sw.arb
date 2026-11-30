@@ -134,5 +134,36 @@
   "giveBankReference": "Kumbukumbu yako ya malipo",
   "giveBankNote": "Utoaji kwa benki hufanywa kupitia benki yako, si ndani ya programu hii.",
   "giveCopy": "Nakili",
-  "giveCopied": "Imenakiliwa"
+  "giveCopied": "Imenakiliwa",
+  "homeGreetingMorning": "Habari za asubuhi",
+  "homeGreetingAfternoon": "Habari za mchana",
+  "homeGreetingEvening": "Habari za jioni",
+  "homeGreetingSabbath": "Sabato njema",
+  "homeLogoLabel": "Kuhusu programu hii",
+  "aboutChurchName": "Kanisa la Waadventista Wasabato la Nairobi Central",
+  "aboutBlurb": "Msaidizi wako wa utoaji na mawasiliano ya kanisa.",
+  "homeTabQuarter": "Robo",
+  "homeTabMonth": "Mwezi",
+  "homeTabSabbath": "Sabato",
+  "homeQuarterOf": "Robo {number}, {year}",
+  "@homeQuarterOf": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEyebrowQuarter": "Robo ya {number}, {year}",
+  "homeEyebrowMonth": "{month}",
+  "homeFactWeek": "Wiki",
+  "homeWeekOf": "{current} kati ya {total}",
+  "homeFactEnds": "Inaisha",
+  "homeFactSabbaths": "Sabato",
+  "homeFactDaysLeft": "Siku zilizobaki",
+  "homeFactProgramme": "Ratiba",
+  "homeOutNow": "Imetoka sasa",
+  "homeOutOnWednesday": "Itatoka Jumatano"
 }

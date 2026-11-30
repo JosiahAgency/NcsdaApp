@@ -134,5 +134,39 @@
   "giveBankReference": "Your payment reference",
   "giveBankNote": "Bank giving is done from your bank, not inside this app.",
   "giveCopy": "Copy",
-  "giveCopied": "Copied"
+  "giveCopied": "Copied",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeGreetingSabbath": "Happy Sabbath",
+  "homeLogoLabel": "About this app",
+  "aboutChurchName": "Nairobi Central SDA Church",
+  "aboutBlurb": "Your companion for giving and church communication.",
+  "homeTabQuarter": "Quarter",
+  "homeTabMonth": "Month",
+  "homeTabSabbath": "Sabbath",
+  "homeQuarterOf": "Quarter {number}, {year}",
+  "@homeQuarterOf": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEyebrowQuarter": "Quarter {number}, {year}",
+  "@homeEyebrowQuarter": { "placeholders": { "number": {"type": "String"}, "year": {"type": "String"} } },
+  "homeEyebrowMonth": "{month}",
+  "@homeEyebrowMonth": { "placeholders": { "month": {"type": "String"} } },
+  "homeFactWeek": "Week",
+  "homeWeekOf": "{current} of {total}",
+  "@homeWeekOf": { "placeholders": { "current": {"type": "String"}, "total": {"type": "String"} } },
+  "homeFactEnds": "Ends",
+  "homeFactSabbaths": "Sabbaths",
+  "homeFactDaysLeft": "Days left",
+  "homeFactProgramme": "Programme",
+  "homeOutNow": "Out now",
+  "homeOutOnWednesday": "Out Wednesday"
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ncsda_app/features/about/about_sheet.dart';
 
 import '../../core/app_state.dart';
 import '../../core/theme/typography.dart';
@@ -26,17 +27,34 @@ class HomePage extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Image.asset(
-                'assets/images/round/adventist-symbol-circle--black.png',
-                height: 40,
-                color: scheme.onSurface,
-                colorBlendMode: BlendMode.srcIn,
-                errorBuilder: (_, __, ___) =>
-                    Icon(Icons.church_outlined, size: 40, color: scheme.primary),
+              // The logo is a button: a 48 x 48 tap area with a round ripple.
+              Tooltip(
+                message: t.homeLogoLabel,
+                child: SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () => showAboutSheet(context),
+                    child: Center(
+                      child: Image.asset(
+                        'assets/images/round/adventist-symbol-circle--black.png',
+                        height: 40,
+                        color: scheme.onSurface,
+                        colorBlendMode: BlendMode.srcIn,
+                        errorBuilder: (_, __, ___) =>
+                            Icon(Icons.church_outlined, size: 40, color: scheme.primary),
+                      ),
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(t.appName, style: heading(22, color: scheme.onSurface)),
+                child: Text(
+                  _greetingText(t, state.greeting),
+                  style: heading(22, color: scheme.onSurface),
+                ),
               ),
             ],
           ),
@@ -57,3 +75,10 @@ class HomePage extends ConsumerWidget {
     );
   }
 }
+
+String _greetingText(AppLocalizations t, HomeGreeting g) => switch (g) {
+  HomeGreeting.morning => t.homeGreetingMorning,
+  HomeGreeting.afternoon => t.homeGreetingAfternoon,
+  HomeGreeting.evening => t.homeGreetingEvening,
+  HomeGreeting.sabbath => t.homeGreetingSabbath,
+};

@@ -511,6 +511,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied'**
   String get giveCopied;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingSabbath.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Sabbath'**
+  String get homeGreetingSabbath;
+
+  /// No description provided for @homeLogoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About this app'**
+  String get homeLogoLabel;
+
+  /// No description provided for @aboutChurchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nairobi Central SDA Church'**
+  String get aboutChurchName;
+
+  /// No description provided for @aboutBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion for giving and church communication.'**
+  String get aboutBlurb;
+
+  /// No description provided for @homeTabQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get homeTabQuarter;
+
+  /// No description provided for @homeTabMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get homeTabMonth;
+
+  /// No description provided for @homeTabSabbath.
+  ///
+  /// In en, this message translates to:
+  /// **'Sabbath'**
+  String get homeTabSabbath;
+
+  /// No description provided for @homeQuarterOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter {number}, {year}'**
+  String homeQuarterOf(String number, String year);
+
+  /// No description provided for @homeEyebrowQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter {number}, {year}'**
+  String homeEyebrowQuarter(String number, String year);
+
+  /// No description provided for @homeEyebrowMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String homeEyebrowMonth(String month);
+
+  /// No description provided for @homeFactWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get homeFactWeek;
+
+  /// No description provided for @homeWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String homeWeekOf(String current, String total);
+
+  /// No description provided for @homeFactEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get homeFactEnds;
+
+  /// No description provided for @homeFactSabbaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Sabbaths'**
+  String get homeFactSabbaths;
+
+  /// No description provided for @homeFactDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get homeFactDaysLeft;
+
+  /// No description provided for @homeFactProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme'**
+  String get homeFactProgramme;
+
+  /// No description provided for @homeOutNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Out now'**
+  String get homeOutNow;
+
+  /// No description provided for @homeOutOnWednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Out Wednesday'**
+  String get homeOutOnWednesday;
 }
 
 class _AppLocalizationsDelegate

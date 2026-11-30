@@ -22,22 +22,6 @@ class MorePage extends ConsumerWidget {
         children: [
           Text(t.navMore, style: tt.headlineMedium),
           const SizedBox(height: 24),
-          Text(t.language, style: tt.titleMedium),
-          const SizedBox(height: 8),
-          CappedTextScale(
-            max: 1.3,
-            child: SegmentedButton<String>(
-              showSelectedIcon: false,
-              style: SegmentedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-              segments: const [
-                ButtonSegment(value: 'en', label: Text('English')),
-                ButtonSegment(value: 'sw', label: Text('Kiswahili')),
-              ],
-              selected: {locale.languageCode},
-              onSelectionChanged: (v) => ref.read(localeProvider.notifier).select(Locale(v.first)),
-            ),
-          ),
-          const SizedBox(height: 24),
           Text('Theme', style: tt.titleMedium), // Or add a localized string like t.theme
           const SizedBox(height: 8),
           CappedTextScale(
