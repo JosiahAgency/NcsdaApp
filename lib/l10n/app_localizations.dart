@@ -110,11 +110,11 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get navHome;
 
-  /// No description provided for @navProgram.
+  /// No description provided for @navChurch.
   ///
   /// In en, this message translates to:
-  /// **'Programme'**
-  String get navProgram;
+  /// **'Church'**
+  String get navChurch;
 
   /// No description provided for @navGive.
   ///
@@ -320,6 +320,12 @@ abstract class AppLocalizations {
   /// **'Programme is out'**
   String get homeProgrammeIsOut;
 
+  /// No description provided for @progDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get progDay;
+
   /// No description provided for @progWeek.
   ///
   /// In en, this message translates to:
@@ -331,6 +337,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Month'**
   String get progMonth;
+
+  /// No description provided for @progYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get progYear;
 
   /// No description provided for @progAllMinistries.
   ///
@@ -373,6 +385,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get progNext;
+
+  /// No description provided for @churchCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme'**
+  String get churchCalendar;
+
+  /// No description provided for @churchService.
+  ///
+  /// In en, this message translates to:
+  /// **'Sabbath'**
+  String get churchService;
+
+  /// No description provided for @churchBulletin.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulletin'**
+  String get churchBulletin;
+
+  /// No description provided for @churchNoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'No order of service has been published for this Sabbath.'**
+  String get churchNoOrder;
+
+  /// No description provided for @churchServiceTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Music and church officers'**
+  String get churchServiceTeams;
+
+  /// No description provided for @churchBulletinIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulletin issue'**
+  String get churchBulletinIssue;
+
+  /// No description provided for @churchKeyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Key text'**
+  String get churchKeyText;
 
   /// No description provided for @giveTitle.
   ///

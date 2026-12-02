@@ -109,7 +109,7 @@ class _SabbathCardState extends State<SabbathCard> {
                       width: 250,
                       color: Colors.white,
                       colorBlendMode: BlendMode.srcIn,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
                     ),
                   ),
                 ),
@@ -123,7 +123,28 @@ class _SabbathCardState extends State<SabbathCard> {
                     onChanged: (i) => setState(() => _index = i),
                     pages: pages,
                   ),
-                  const SizedBox(height: 6),
+                  Center(
+                    child: _Dots(count: pages.length, index: _index, onTap: _goTo),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _Link(
+                            label: t.orderOfService,
+                            onTap: widget.onOrderOfService,
+                          ),
+                        ),
+                        Expanded(
+                          child: _Link(
+                            label: t.weeklyBulletin,
+                            onTap: widget.onBulletin,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ],

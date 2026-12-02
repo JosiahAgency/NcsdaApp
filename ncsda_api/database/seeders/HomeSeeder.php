@@ -24,9 +24,9 @@ class HomeSeeder extends Seeder
                 'period_number' => 4,
             ],
             [
-                'title' => 'Rooted in Christ',
-                'scripture' => 'Colossians 2:6–7',
-                'blurb' => 'A quarter to grow deeper in faith, fellowship and service.',
+                'title' => 'Focused on the Mission',
+                'scripture' => 'Matthew 28:19–20',
+                'blurb' => 'A life transformed by Christ is a life sent on mission.',
             ]
         );
 
@@ -59,6 +59,33 @@ class HomeSeeder extends Seeder
                 $theme
             );
         }
+
+        $bulletinOrderOfService = [
+            'Sabbath School (7:45am–9:45am)',
+            'Morning Manna / Quiet Hour — Prayer Ministry / Sis. Betty Okong’o',
+            'Song Service — Choristers',
+            'Mission Reading — Bro. Layelle Otieno',
+            'Welcome to Sabbath School — Sis. Betty Okong’o / Choristers',
+            'Church At Study — Lesson Teachers / Online Panelists',
+            'Closing Remarks / Song / Prayer — Sis. Betty Okong’o / Choristers',
+            'Special Thought — Departmental Representative',
+            'Announcements — Eld. Daniel Matoke',
+            'Divine Service (9:45am–11:45am)',
+            'Worship Through Music — Choristers',
+            'Doxology — Choristers / Pr. Melak A. Tsegaw',
+            'Welcome & Introduction — Eld. Jeremiah Siage',
+            'Prayer Session — Eld. Kennedy M. Bosire',
+            'Tithes & Offerings — TOB Promotion / Eld. Michael Orata',
+            'Children’s Sermon — Tr. Megyn Dacha',
+            'Scripture Reading (Psalm 63:3) — Sis. Marrein Ochola',
+            'Opening Song — Choristers',
+            'Special Item — Choristers',
+            'Sermon — Pr. Melak A. Tsegaw',
+            'Closing Song — Choristers',
+            'Benediction — Pr. Melak A. Tsegaw',
+            'Prayer Session / Worship in Music — Pastorate / Choristers',
+            'Closing Remarks / Postlude — Eld. Joash Aluoch',
+        ];
 
         // 3. Q4 Sabbaths (Oct–Dec 2026)
         $sabbaths = [
@@ -127,44 +154,44 @@ class HomeSeeder extends Seeder
                 'order_of_service' => null,
             ],
             '2026-11-28' => [
-                'occasion' => 'Evangelism Sabbath',
-                'theme' => 'Go and Tell',
-                'scripture' => 'Mark 5:19',
-                'speaker' => 'Pr. J. Mwangi',
+                'occasion' => 'Holy Communion Sabbath',
+                'theme' => 'Love Beyond Measure',
+                'scripture' => 'Psalm 63:3',
+                'speaker' => 'Pr. Melak A. Tsegaw',
                 'bulletin_url' => null,
-                'order_of_service' => null,
+                'order_of_service' => $bulletinOrderOfService,
             ],
             '2026-12-05' => [
-                'occasion' => 'Pathfinder Investiture',
-                'theme' => 'Equipped for Service',
-                'scripture' => '2 Timothy 2:15',
-                'speaker' => 'Pr. S. Mutua',
+                'occasion' => 'Worship at Fountain of Hope Sabbath School',
+                'theme' => 'Love Beyond Measure',
+                'scripture' => 'Psalm 63:3',
+                'speaker' => 'Pr. Melak A. Tsegaw',
                 'bulletin_url' => null,
-                'order_of_service' => null,
+                'order_of_service' => $bulletinOrderOfService,
             ],
             '2026-12-12' => [
                 'occasion' => null,
-                'theme' => 'Preparing the Way',
-                'scripture' => 'Isaiah 40:3',
-                'speaker' => 'Elder P. Kamau',
+                'theme' => 'Love Beyond Measure',
+                'scripture' => 'Psalm 63:3',
+                'speaker' => 'Pr. Melak A. Tsegaw',
                 'bulletin_url' => null,
-                'order_of_service' => null,
+                'order_of_service' => $bulletinOrderOfService,
             ],
             '2026-12-19' => [
-                'occasion' => 'Camp Meeting Sabbath',
-                'theme' => 'Gathered Around the Word',
-                'scripture' => 'Psalm 122:1',
-                'speaker' => 'Pr. J. Mwangi',
+                'occasion' => 'Children’s Ministry Graduation',
+                'theme' => 'Love Beyond Measure',
+                'scripture' => 'Psalm 63:3',
+                'speaker' => 'Pr. Melak A. Tsegaw',
                 'bulletin_url' => null,
-                'order_of_service' => null,
+                'order_of_service' => $bulletinOrderOfService,
             ],
             '2026-12-26' => [
-                'occasion' => 'Holy Communion',
-                'theme' => 'Do This in Remembrance of Me',
-                'scripture' => '1 Corinthians 11:24–26',
-                'speaker' => 'Pr. J. Mwangi',
+                'occasion' => null,
+                'theme' => 'Love Beyond Measure',
+                'scripture' => 'Psalm 63:3',
+                'speaker' => 'Pr. Melak A. Tsegaw',
                 'bulletin_url' => null,
-                'order_of_service' => ['Divine Service', 'Foot Washing (Humility)', 'The Lord’s Supper', 'Closing Hymn'],
+                'order_of_service' => $bulletinOrderOfService,
             ],
         ];
 

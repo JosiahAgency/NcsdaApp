@@ -22,17 +22,17 @@ class EventsSeeder extends Seeder
 
         $addEvent = function (
             CarbonImmutable $day,
-            int             $sh,
-            int             $sm,
-            int             $eh,
-            int             $em,
-            string          $title,
-            string          $place,
-            string          $ministry,
-            bool            $isRecurring = false,
-            ?string         $recurrenceRule = null,
-            ?string         $description = null,
-        ) use (&$rows, $tz): void {
+            int $sh,
+            int $sm,
+            int $eh,
+            int $em,
+            string $title,
+            string $place,
+            string $ministry,
+            bool $isRecurring = false,
+            ?string $recurrenceRule = null,
+            ?string $description = null,
+        ) use (&$rows): void {
             $startUtc = $day->setTime($sh, $sm)->utc()->toDateTimeString();
             $endUtc = $day->setTime($eh, $em)->utc()->toDateTimeString();
 
@@ -48,8 +48,48 @@ class EventsSeeder extends Seeder
             ];
         };
 
+        $addSabbathCalendarEvents = function (CarbonImmutable $day) use ($addEvent): void {
+            $atFountainOfHope = $day->day === 5;
+            $place = $atFountainOfHope
+                ? 'Fountain of Hope Sabbath School, Runda'
+                : 'Nairobi Central SDA Church';
+
+            $addEvent(
+                $day,
+                7,
+                45,
+                9,
+                45,
+                'Sabbath School',
+                $place,
+                'Worship',
+                false,
+                null
+            );
+            $addEvent(
+                $day,
+                9,
+                45,
+                11,
+                45,
+                'Divine Service',
+                $place,
+                'Worship',
+                false,
+                null
+            );
+        };
+
         foreach (CarbonPeriod::create($startDate, '1 day', $endDate) as $day) {
             $d = CarbonImmutable::instance($day)->setTimezone($tz);
+
+            $usesBulletinProgram = $d->year === 2026
+                && ($d->month === 12 || ($d->month === 11 && $d->day === 28));
+            if ($usesBulletinProgram && $d->dayOfWeekIso === CarbonImmutable::SATURDAY) {
+                $addSabbathCalendarEvents($d);
+
+                continue;
+            }
 
             match ($d->dayOfWeekIso) {
                 CarbonImmutable::WEDNESDAY => $addEvent(
@@ -118,60 +158,6 @@ class EventsSeeder extends Seeder
             false,
             null,
             'Reports and decisions for the church family. All members are welcome.'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 11, 28, 0, 0, 0, $tz),
-            15, 0, 17, 30,
-            'Evangelistic campaign launch',
-            'Main sanctuary',
-            'Evangelism',
-            false,
-            null,
-            'Opening afternoon of the campaign. Invite a friend or neighbour.'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 12, 5, 0, 0, 0, $tz),
-            15, 0, 17, 0,
-            'Pathfinder investiture',
-            'Youth hall',
-            'Youth (AY)'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 12, 18, 0, 0, 0, $tz),
-            19, 0, 20, 30,
-            'Camp Meeting opening',
-            'Main sanctuary',
-            'Camp Meeting'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 12, 19, 0, 0, 0, $tz),
-            14, 0, 16, 30,
-            'Camp Meeting afternoon session',
-            'Main sanctuary',
-            'Camp Meeting'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 12, 20, 0, 0, 0, $tz),
-            10, 0, 12, 0,
-            'Camp Meeting closing',
-            'Main sanctuary',
-            'Camp Meeting'
-        );
-
-        $addEvent(
-            CarbonImmutable::create(2026, 12, 26, 0, 0, 0, $tz),
-            9, 43, 12, 25,
-            'Holy Communion',
-            'Main sanctuary',
-            'Worship',
-            false,
-            null,
-            "Foot washing and the Lord's Supper during the Divine Service."
         );
 
         // Idempotent insert: clear existing Q4 2026 events before inserting

@@ -16,7 +16,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get navHome => 'Nyumbani';
 
   @override
-  String get navProgram => 'Ratiba';
+  String get navChurch => 'Kanisa';
 
   @override
   String get navGive => 'Toa';
@@ -132,10 +132,16 @@ class AppLocalizationsSw extends AppLocalizations {
   String get homeProgrammeIsOut => 'Ratiba imetoka';
 
   @override
+  String get progDay => 'Siku';
+
+  @override
   String get progWeek => 'Wiki';
 
   @override
   String get progMonth => 'Mwezi';
+
+  @override
+  String get progYear => 'Mwaka';
 
   @override
   String get progAllMinistries => 'Idara zote';
@@ -157,6 +163,27 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get progNext => 'Inayofuata';
+
+  @override
+  String get churchCalendar => 'Programu';
+
+  @override
+  String get churchService => 'Sabato';
+
+  @override
+  String get churchBulletin => 'Matangazo';
+
+  @override
+  String get churchNoOrder => 'Ratiba ya ibada ya Sabato hii bado haijatolewa.';
+
+  @override
+  String get churchServiceTeams => 'Waimbaji na viongozi wa kanisa';
+
+  @override
+  String get churchBulletinIssue => 'Toleo la matangazo';
+
+  @override
+  String get churchKeyText => 'Andiko kuu';
 
   @override
   String get giveTitle => 'Toa';

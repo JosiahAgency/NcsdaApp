@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHome => 'Home';
 
   @override
-  String get navProgram => 'Programme';
+  String get navChurch => 'Church';
 
   @override
   String get navGive => 'Give';
@@ -132,10 +132,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeProgrammeIsOut => 'Programme is out';
 
   @override
+  String get progDay => 'Day';
+
+  @override
   String get progWeek => 'Week';
 
   @override
   String get progMonth => 'Month';
+
+  @override
+  String get progYear => 'Year';
 
   @override
   String get progAllMinistries => 'All ministries';
@@ -157,6 +163,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progNext => 'Next';
+
+  @override
+  String get churchCalendar => 'Programme';
+
+  @override
+  String get churchService => 'Sabbath';
+
+  @override
+  String get churchBulletin => 'Bulletin';
+
+  @override
+  String get churchNoOrder =>
+      'No order of service has been published for this Sabbath.';
+
+  @override
+  String get churchServiceTeams => 'Music and church officers';
+
+  @override
+  String get churchBulletinIssue => 'Bulletin issue';
+
+  @override
+  String get churchKeyText => 'Key text';
 
   @override
   String get giveTitle => 'Give';

@@ -1,14 +1,13 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;
+import 'package:material_ui/material_ui.dart';
 import 'package:ncsda_app/core/theme/app_state.dart';
 import 'package:ncsda_app/core/theme/app_theme.dart';
 
 import 'core/app_state.dart';
+import 'features/church/church_page.dart';
 import 'features/give/presentation/give_page.dart';
 import 'features/home/home_page.dart';
 import 'features/more/more_page.dart';
-import 'features/program/program_page.dart';
 import 'l10n/app_localizations.dart';
 
 void main() => runApp(const ProviderScope(child: App()));
@@ -32,7 +31,7 @@ class App extends ConsumerWidget {
   }
 }
 
-/// Four tabs, always with labels. Nothing else competes for attention.
+/// Four tabs, always with labels. Church information is grouped in one place.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key});
 
@@ -43,7 +42,7 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       body: IndexedStack(
         index: index,
-        children: const [HomePage(), ProgramPage(), GivePage(), MorePage()],
+        children: const [HomePage(), ChurchPage(), GivePage(), MorePage()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
@@ -55,9 +54,9 @@ class AppShell extends ConsumerWidget {
             label: t.navHome,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.calendar_month_outlined),
-            selectedIcon: const Icon(Icons.calendar_month),
-            label: t.navProgram,
+            icon: const Icon(Icons.church_outlined),
+            selectedIcon: const Icon(Icons.church),
+            label: t.navChurch,
           ),
           NavigationDestination(
             icon: const Icon(Icons.volunteer_activism_outlined),

@@ -5,6 +5,7 @@ import 'package:ncsda_app/features/about/about_sheet.dart';
 import '../../core/app_state.dart';
 import '../../core/theme/typography.dart';
 import '../../l10n/app_localizations.dart';
+import '../church/church_page.dart';
 import '../program/widgets/event_sheet.dart';
 import 'home_providers.dart';
 import 'widgets/coming_up_card.dart';
@@ -20,6 +21,7 @@ class HomePage extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final state = ref.watch(homeViewModelProvider);
     final tabs = ref.read(tabIndexProvider.notifier);
+    final churchSection = ref.read(churchSectionProvider.notifier);
 
     return SafeArea(
       child: ListView(
@@ -42,7 +44,7 @@ class HomePage extends ConsumerWidget {
                         height: 40,
                         color: scheme.onSurface,
                         colorBlendMode: BlendMode.srcIn,
-                        errorBuilder: (_, __, ___) =>
+                        errorBuilder: (_, _, _) =>
                             Icon(Icons.church_outlined, size: 40, color: scheme.primary),
                       ),
                     ),
@@ -61,8 +63,14 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 18),
           SabbathCard(
             state: state,
-            onOrderOfService: () => tabs.select(1),
-            onBulletin: () => tabs.select(1),
+            onOrderOfService: () {
+              churchSection.select(ChurchSection.service);
+              tabs.select(1);
+            },
+            onBulletin: () {
+              churchSection.select(ChurchSection.bulletin);
+              tabs.select(1);
+            },
           ),
           const SizedBox(height: 18),
           GiveButton(onTap: () => tabs.select(2), title: t.navGive, subtitle: t.homeGiveSubtitle),

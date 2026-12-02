@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/clock.dart';
 import '../../core/dates.dart';
 
-enum ProgramView { week, month }
+enum ProgramView { day, week, month, year }
 
 class ProgramEvent {
   const ProgramEvent({
@@ -39,7 +39,7 @@ class ProgramState {
   final List<ProgramEvent> events;
   final ProgramView view;
 
-  /// Any day inside the week or month being shown.
+  /// Any day inside the currently shown period.
   final DateTime focused;
   final DateTime selected;
 
@@ -74,9 +74,12 @@ class ProgramState {
       if (eventsOn(d).isNotEmpty) MapEntry(d, eventsOn(d)),
   ];
 
-  bool get isCurrentPeriod => view == ProgramView.week
-      ? weekDays.any((d) => isSameDay(d, today))
-      : (focused.year == today.year && focused.month == today.month);
+  bool get isCurrentPeriod => switch (view) {
+    ProgramView.day => isSameDay(selected, today),
+    ProgramView.week => weekDays.any((d) => isSameDay(d, today)),
+    ProgramView.month => focused.year == today.year && focused.month == today.month,
+    ProgramView.year => focused.year == today.year,
+  };
 
   ProgramState copyWith({
     ProgramView? view,
@@ -110,7 +113,13 @@ class ProgramViewModel extends Notifier<ProgramState> {
     );
   }
 
-  void setView(ProgramView view) => state = state.copyWith(view: view, focused: state.selected);
+  void setView(ProgramView view) {
+    final selected = state.selected;
+    state = state.copyWith(
+      view: view,
+      focused: view == ProgramView.year ? DateTime(selected.year) : selected,
+    );
+  }
 
   void previous() => _shift(-1);
 
@@ -118,19 +127,38 @@ class ProgramViewModel extends Notifier<ProgramState> {
 
   void _shift(int dir) {
     final s = state;
-    if (s.view == ProgramView.week) {
-      final d = DateTime(s.selected.year, s.selected.month, s.selected.day + 7 * dir);
-      state = s.copyWith(focused: d, selected: d);
-    } else {
-      final first = DateTime(s.focused.year, s.focused.month + dir, 1);
-      final sameAsToday = first.year == s.today.year && first.month == s.today.month;
-      state = s.copyWith(focused: first, selected: sameAsToday ? s.today : first);
+    switch (s.view) {
+      case ProgramView.day:
+        final day = DateTime(s.selected.year, s.selected.month, s.selected.day + dir);
+        state = s.copyWith(focused: day, selected: day);
+      case ProgramView.week:
+        final day = DateTime(s.selected.year, s.selected.month, s.selected.day + 7 * dir);
+        state = s.copyWith(focused: day, selected: day);
+      case ProgramView.month:
+        final first = DateTime(s.focused.year, s.focused.month + dir, 1);
+        final sameAsToday = first.year == s.today.year && first.month == s.today.month;
+        state = s.copyWith(focused: first, selected: sameAsToday ? s.today : first);
+      case ProgramView.year:
+        final first = DateTime(s.focused.year + dir);
+        state = s.copyWith(focused: first, selected: first);
     }
   }
 
   void goToday() => state = state.copyWith(focused: state.today, selected: state.today);
 
   void selectDay(DateTime day) => state = state.copyWith(selected: dateOnly(day));
+
+  void showMonth(int month) {
+    final year = state.focused.year;
+    final first = DateTime(year, month);
+    state = state.copyWith(
+      view: ProgramView.month,
+      focused: first,
+      selected: first.year == state.today.year && first.month == state.today.month
+          ? state.today
+          : first,
+    );
+  }
 
   void setMinistry(String? ministry) => state = ministry == null
       ? state.copyWith(clearMinistry: true)
@@ -182,9 +210,17 @@ List<ProgramEvent> _dummyEvents() {
         add(d, 17, 30, 19, 0, 'Choir rehearsal', 'Music room', 'Music');
         add(d, 19, 0, 20, 0, 'Vespers', 'Main sanctuary', 'Worship');
       case DateTime.saturday:
-        add(d, 7, 50, 9, 43, 'Sabbath School', 'Main sanctuary and classrooms', 'Worship');
-        add(d, 9, 43, 12, 25, 'Divine Service', 'Main sanctuary', 'Worship');
-        add(d, 15, 0, 17, 0, 'Youth fellowship afternoon', 'Youth hall', 'Youth (AY)');
+        if (d.year == 2026 && (d.month == 12 || (d.month == 11 && d.day == 28))) {
+          final place = d.day == 5
+              ? 'Fountain of Hope Sabbath School, Runda'
+              : 'Nairobi Central SDA Church';
+          add(d, 7, 45, 9, 45, 'Sabbath School', place, 'Worship');
+          add(d, 9, 45, 11, 45, 'Divine Service', place, 'Worship');
+        } else {
+          add(d, 7, 50, 9, 43, 'Sabbath School', 'Main sanctuary and classrooms', 'Worship');
+          add(d, 9, 43, 12, 25, 'Divine Service', 'Main sanctuary', 'Worship');
+          add(d, 15, 0, 17, 0, 'Youth fellowship afternoon', 'Youth hall', 'Youth (AY)');
+        }
     }
   }
 
@@ -199,60 +235,6 @@ List<ProgramEvent> _dummyEvents() {
     'Church business',
     description: 'Reports and decisions for the church family. All members are welcome.',
   );
-  add(
-    DateTime(2026, 11, 28),
-    15,
-    0,
-    17,
-    30,
-    'Evangelistic campaign launch',
-    'Main sanctuary',
-    'Evangelism',
-    description: 'Opening afternoon of the campaign. Invite a friend or neighbour.',
-  );
-  add(DateTime(2026, 12, 5), 15, 0, 17, 0, 'Pathfinder investiture', 'Youth hall', 'Youth (AY)');
-  add(
-    DateTime(2026, 12, 18),
-    19,
-    0,
-    20,
-    30,
-    'Camp Meeting opening',
-    'Main sanctuary',
-    'Camp Meeting',
-  );
-  add(
-    DateTime(2026, 12, 19),
-    14,
-    0,
-    16,
-    30,
-    'Camp Meeting afternoon session',
-    'Main sanctuary',
-    'Camp Meeting',
-  );
-  add(
-    DateTime(2026, 12, 20),
-    10,
-    0,
-    12,
-    0,
-    'Camp Meeting closing',
-    'Main sanctuary',
-    'Camp Meeting',
-  );
-  add(
-    DateTime(2026, 12, 26),
-    9,
-    43,
-    12,
-    25,
-    'Holy Communion',
-    'Main sanctuary',
-    'Worship',
-    description: "Foot washing and the Lord's Supper during the Divine Service.",
-  );
-
   events.sort((a, b) => a.start.compareTo(b.start));
   return events;
 }

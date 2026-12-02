@@ -95,6 +95,34 @@ DateTime _sabbathStartFor(DateTime now) {
   return start;
 }
 
+SabbathMessage _messageFor(DateTime sabbathDate) {
+  if (sabbathDate.year == 2026 &&
+      ((sabbathDate.month == 11 && sabbathDate.day == 28) ||
+          sabbathDate.month == 12)) {
+    final occasion = switch (sabbathDate.day) {
+      28 when sabbathDate.month == 11 => 'Holy Communion Sabbath',
+      5 when sabbathDate.month == 12 =>
+        'Worship at Fountain of Hope Sabbath School',
+      19 when sabbathDate.month == 12 => 'Children’s Ministry Graduation',
+      _ => null,
+    };
+
+    return SabbathMessage(
+      occasion: occasion,
+      theme: 'Love Beyond Measure',
+      scripture: 'Psalm 63:3',
+      speaker: 'Pr. Melak A. Tsegaw',
+    );
+  }
+
+  return const SabbathMessage(
+    occasion: 'Pathfinders Sabbath',
+    theme: 'Anchored in Hope',
+    scripture: 'Hebrews 6:19',
+    speaker: 'Pr. J. Mwangi',
+  );
+}
+
 HomeState composeHome(DateTime now, List<ProgramEvent> events) {
   final start = _sabbathStartFor(now);
   final inSabbath = !now.isBefore(start);
@@ -140,23 +168,25 @@ HomeState composeHome(DateTime now, List<ProgramEvent> events) {
     monthSabbaths: monthSabbaths,
     monthDaysLeft: monthEnd.day - now.day + 1,
     quarterTheme: const PeriodTheme(
-      title: 'Rooted in Christ',
-      scripture: 'Colossians 2:6–7',
-      blurb: 'A quarter to grow deeper in faith, fellowship and service.',
+      title: 'Focused on the Mission',
+      scripture: 'Matthew 28:19–20',
+      blurb: 'A life transformed by Christ is a life sent on mission.',
     ),
-    monthTheme: const PeriodTheme(
-      title: 'Faithful Stewardship',
-      scripture: '1 Peter 4:10',
-      blurb: 'This month we remember that our time, talents and treasure all belong to God.',
-    ),
+    monthTheme: now.year == 2026 && now.month == 12
+        ? const PeriodTheme(
+            title: 'Emmanuel: God With Us',
+            scripture: 'Matthew 1:23',
+            blurb:
+                'Celebrating Christ’s presence, grace, and hope at year’s end.',
+          )
+        : const PeriodTheme(
+            title: 'Faithful Stewardship',
+            scripture: '1 Peter 4:10',
+            blurb: 'This month we remember that our time, talents and treasure all belong to God.',
+          ),
     messageIsCurrent: inSabbath,
     messageDate: messageDay,
-    message: const SabbathMessage(
-      occasion: 'Pathfinders Sabbath',
-      theme: 'Anchored in Hope',
-      scripture: 'Hebrews 6:19',
-      speaker: 'Pr. J. Mwangi',
-    ),
+    message: _messageFor(messageDay),
     nextSabbathDate: nextDay,
     nextSabbathBegins: nextStart,
     programmeOut: !now.isBefore(wednesday),
