@@ -18,8 +18,13 @@ class HomeController extends Controller
         $now = CarbonImmutable::now(self::TZ);
         $quarter = intdiv($now->month - 1, 3) + 1;
 
-        $quarterTheme = PeriodTheme::forPeriod('quarter', $now->year, $quarter)->first();
-        $monthTheme = PeriodTheme::forPeriod('month', $now->year, $now->month)->first();
+        $yearTheme = PeriodTheme::forPeriod('year', $now->year, 0)->first();
+        $quarterTheme = $yearTheme?->children()
+            ->forPeriod('quarter', $now->year, $quarter)
+            ->first();
+        $monthTheme = $quarterTheme?->children()
+            ->forPeriod('month', $now->year, $now->month)
+            ->first();
 
         // The Sabbath in progress, or the most recent one that has started...
         $current = SabbathSchedule::where('sunset_start_at', '<=', $now->utc())
@@ -55,8 +60,8 @@ class HomeController extends Controller
             ->orderBy('start_at')
             ->limit(4)
             ->get()
-            ->map(fn(ProgramEvent $e) => [
-                'id' => (string)$e->id,
+            ->map(fn (ProgramEvent $e) => [
+                'id' => (string) $e->id,
                 'title' => $e->title,
                 'start' => $e->start_at?->toIso8601String(),
                 'end' => $e->end_at?->toIso8601String(),
@@ -72,11 +77,27 @@ class HomeController extends Controller
             'month' => $now->month,
             'in_sabbath' => $inSabbath,
             'programme_out' => $programmeOut,
-            'quarter_theme' => $quarterTheme,
-            'month_theme' => $monthTheme,
+            'year_theme' => $this->themePayload($yearTheme),
+            'quarter_theme' => $this->themePayload($quarterTheme),
+            'month_theme' => $this->themePayload($monthTheme),
             'sabbath' => $current,
             'next_sabbath' => $next,
             'upcoming' => $upcoming,
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function themePayload(?PeriodTheme $theme): ?array
+    {
+        if ($theme === null || trim($theme->title) === '' || trim($theme->scripture) === '') {
+            return null;
+        }
+
+        return [
+            ...$theme->toArray(),
+            'blurb' => $theme->description,
+        ];
     }
 }

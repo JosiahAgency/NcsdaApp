@@ -14,11 +14,17 @@ class SabbathMessage {
   final String speaker;
 }
 
-/// The theme of a quarter or a month.
+/// A theme for a year, quarter, or month.
 class PeriodTheme {
-  const PeriodTheme({required this.title, required this.scripture, required this.blurb});
+  const PeriodTheme({
+    required this.title,
+    required this.scripture,
+    this.ellenWhiteQuotation,
+    this.description,
+  });
 
   final String title;
   final String scripture;
-  final String blurb;
+  final String? ellenWhiteQuotation;
+  final String? description;
 }

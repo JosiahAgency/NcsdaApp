@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\PeriodTheme;
 use App\Models\SabbathSchedule;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -15,50 +14,6 @@ class HomeSeeder extends Seeder
     public function run(): void
     {
         $tz = 'Africa/Nairobi';
-
-        // 1. Quarter 4 Theme (2026)
-        PeriodTheme::updateOrCreate(
-            [
-                'period_type' => 'quarter',
-                'year' => 2026,
-                'period_number' => 4,
-            ],
-            [
-                'title' => 'Focused on the Mission',
-                'scripture' => 'Matthew 28:19–20',
-                'blurb' => 'A life transformed by Christ is a life sent on mission.',
-            ]
-        );
-
-        // 2. Month Themes for Q4 (10 = October, 11 = November, 12 = December)
-        $months = [
-            10 => [
-                'title' => 'Walk in the Light',
-                'scripture' => 'Ephesians 5:8',
-                'blurb' => 'Living intentionally in truth, prayer, and everyday witness.',
-            ],
-            11 => [
-                'title' => 'Faithful Stewardship',
-                'scripture' => '1 Peter 4:10',
-                'blurb' => 'This month we remember that our time, talents and treasure all belong to God.',
-            ],
-            12 => [
-                'title' => 'Emmanuel: God With Us',
-                'scripture' => 'Matthew 1:23',
-                'blurb' => 'Celebrating Christ’s presence, grace, and hope at year’s end.',
-            ],
-        ];
-
-        foreach ($months as $monthNumber => $theme) {
-            PeriodTheme::updateOrCreate(
-                [
-                    'period_type' => 'month',
-                    'year' => 2026,
-                    'period_number' => $monthNumber,
-                ],
-                $theme
-            );
-        }
 
         $bulletinOrderOfService = [
             'Sabbath School (7:45am–9:45am)',

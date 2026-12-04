@@ -25,6 +25,7 @@ class HomeApiPayload {
   const HomeApiPayload({
     required this.inSabbath,
     required this.programmeOut,
+    required this.yearTheme,
     required this.quarterTheme,
     required this.monthTheme,
     required this.message,
@@ -36,6 +37,7 @@ class HomeApiPayload {
 
   final bool inSabbath;
   final bool programmeOut;
+  final PeriodTheme? yearTheme;
   final PeriodTheme? quarterTheme;
   final PeriodTheme? monthTheme;
   final SabbathMessage? message;
@@ -63,7 +65,10 @@ class ChurchApi {
     return (code == 'en' || code == 'sw') ? code : null;
   }
 
-  Future<EventsResult> fetchEvents({required DateTime from, required DateTime to}) async {
+  Future<EventsResult> fetchEvents({
+    required DateTime from,
+    required DateTime to,
+  }) async {
     final data = await _client.getJson(
       '/events',
       queryParameters: {'from': _ymd(from), 'to': _ymd(to)},
@@ -83,12 +88,15 @@ class ChurchApi {
   Future<HomeApiPayload> fetchHome() async {
     final data = await _client.getJson('/home', lang: _langCode);
 
-    final sabbath = _map(data['sabbath']); // in progress, or the most recent one
+    final sabbath = _map(
+      data['sabbath'],
+    ); // in progress, or the most recent one
     final next = _map(data['next_sabbath']); // the one that has not started yet
 
     return HomeApiPayload(
       inSabbath: data['in_sabbath'] == true,
       programmeOut: data['programme_out'] == true,
+      yearTheme: _theme(data['year_theme']),
       quarterTheme: _theme(data['quarter_theme']),
       monthTheme: _theme(data['month_theme']),
       message: _message(sabbath),
@@ -110,7 +118,12 @@ class ChurchApi {
     final title = _str(m?['title']);
     final scripture = _str(m?['scripture']);
     if (title == null || scripture == null) return null;
-    return PeriodTheme(title: title, scripture: scripture, blurb: _str(m?['blurb']) ?? '');
+    return PeriodTheme(
+      title: title,
+      scripture: scripture,
+      ellenWhiteQuotation: _str(m?['ellen_white_quotation']),
+      description: _str(m?['description']) ?? _str(m?['blurb']),
+    );
   }
 
   SabbathMessage? _message(Map<String, dynamic>? m) {
@@ -130,7 +143,9 @@ class ChurchApi {
   DateTime? _date(dynamic raw) {
     final s = _str(raw);
     final parsed = s == null ? null : DateTime.tryParse(s);
-    return parsed == null ? null : DateTime(parsed.year, parsed.month, parsed.day);
+    return parsed == null
+        ? null
+        : DateTime(parsed.year, parsed.month, parsed.day);
   }
 
   DateTime? _instant(dynamic raw) {
